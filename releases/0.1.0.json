@@ -1,0 +1,12 @@
+{
+  "name": "Diag",
+  "version": "0.1.0",
+  "sha256": "5040dbeab71d7634f88a449a3df4afdf50b3128e3c1b4d9d6fb680ef862fe816",
+  "bytes": 4017,
+  "files": 4,
+  "released": "2026-12-10",
+  "notes": [
+    "First version: admin-only logger (needs App Installer 1.4.0)"
+  ],
+  "requires": []
+}

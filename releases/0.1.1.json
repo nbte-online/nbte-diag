@@ -1,0 +1,12 @@
+{
+  "name": "Diag",
+  "version": "0.1.1",
+  "sha256": "80a1db839ef4b3c417c69bebd6b3ad2014fbaa94cb17acbfacababbe549e549f",
+  "bytes": 4172,
+  "files": 4,
+  "released": "2026-12-10",
+  "notes": [
+    "The snapshot lists network connections (netstat -an)"
+  ],
+  "requires": []
+}
