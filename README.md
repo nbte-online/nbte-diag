@@ -16,7 +16,14 @@ Admin-only logger for nbte.online. It lets the site admin read our apps' logs an
   - processes, mounts, interfaces, routes and `syset` version/state;
   - candidate files for chassis/VIN (roadmap T24).
   
-  It only reads; its one write is a copy in `/var/opt/diag/last-snapshot.txt` for the previous boot. Wi-Fi passwords are never printed.
-- **Site:** Admin → "Diagnostics (Diag)". Pick a car, list its files, view the last 256 KB, refresh, save. Requests go through `GET /api/admin/logs?box=` and `GET /api/admin/log?box=&path=`, which check the admin role and use the car's own paired key.
+  It only reads; its one write is a copy in `/var/opt/diag/last-snapshot.txt` for the previous boot: the first snapshot of a boot, then every third, to spare the flash. Wi-Fi passwords are never printed.
+- **Kept on the server.** While the car is online, the site copies the logs every minute into its own storage (`cloud/diag_logs.py`), so they can be read later with the car off:
+  - each time only the new part of each file is fetched;
+  - a file rewritten on the car (the `*-app.log` copies, a restart) is joined after the lines already kept, or after a marker line;
+  - the file list, and with it a fresh snapshot, is asked for at most every 10 min;
+  - limits are 2 MB per file and 24 MB per car (older parts go first).
+
+  Nothing changes on the car for this (Deck 1.4.0 is enough). Removing Diag stops it.
+- **Site:** Admin → "Diagnostics (Diag)". Pick a car; the "Saved on the server" tab (`/api/admin/saved-logs`, `/api/admin/saved-log`) works with the car off, "Live from the car" lets you list its files, view the last 256 KB, refresh, save. Requests go through `GET /api/admin/logs?box=` and `GET /api/admin/log?box=&path=`, which check the admin role and use the car's own paired key.
 
 Build: `apps/diag/build.sh` stages `packages/Diag` (version in `apps/diag/VERSION`).
