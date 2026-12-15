@@ -26,4 +26,6 @@ Admin-only logger for nbte.online. It lets the site admin read our apps' logs an
   Nothing changes on the car for this (Deck 1.4.0 is enough). Removing Diag stops it.
 - **Site:** Admin → "Diagnostics (Diag)". Pick a car; the "Saved on the server" tab (`/api/admin/saved-logs`, `/api/admin/saved-log`) works with the car off, "Live from the car" lets you list its files, view the last 256 KB, refresh, save. Requests go through `GET /api/admin/logs?box=` and `GET /api/admin/log?box=&path=`, which check the admin role and use the car's own paired key.
 
+**PlayNav records (0.2.1).** `diag.conf` also serves `/var/opt/playnav`: the maneuvers PlayNav could not draw and their CarPlay frames (see `apps/playnav/README.md`). PlayNav records them only while Diag is installed.
+
 Build: `apps/diag/build.sh` stages `packages/Diag` (version in `apps/diag/VERSION`).
